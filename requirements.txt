@@ -1,0 +1,6 @@
+pyspark==3.5.5
+pyarrow
+pandas
+numpy
+matplotlib
+scikit-learn
