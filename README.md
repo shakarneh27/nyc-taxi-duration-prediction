@@ -61,6 +61,21 @@ The notebook uses PySpark 3.5.5 in local mode (`local[2]`), with 3 GB driver mem
 - `Course_metrics.csv`: rounded saved training and test metrics extracted from the notebook.
 - `requirements.txt`: Python dependencies used by the notebook.
 
+## Interactive prediction dashboard
+
+Open `index.html` in a browser. The entire dashboard runs offline after download, with no server or Python runtime required. Choose trip distance, passenger count, pickup and drop-off zone IDs, pickup hour and weekday, then predict both models.
+
+The browser model is an independently refitted ordinary least-squares model using pandas/SciPy, the same data fingerprint, feature definitions, cleaning rules and chronological split as the PySpark notebook. Its coefficients and held-out validation results are saved in `web_model.json`. The original Spark metrics remain in `Course_metrics.csv`; they are not replaced by the local fit.
+
+To rebuild the dashboard after retraining (requires Python packages `pandas`, `numpy`, `pyarrow`, and `scipy`):
+
+```bash
+python train_web_model.py /path/to/yellow_tripdata_2025-01.parquet
+python build_dashboard.py
+```
+
+`dashboard_template.html` is the editable web interface template. `build_dashboard.py` embeds the real trained model as JSON into the standalone `index.html`. Zone IDs refer to the NYC TLC taxi-zone identifiers present in the training records. Estimates based on an anticipated route length are demonstrations only, not validated pre-trip ETAs.
+
 ## Limitations
 
 Only January 2025 trips passing the fixed validity filters are evaluated. Actual recorded distance is available after a trip; a pre-trip ETA system would require estimated route distance and additional validation. The project does not benchmark cluster scalability, throughput, or execution time.

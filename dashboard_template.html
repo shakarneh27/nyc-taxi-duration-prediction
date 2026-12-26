@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC Taxi | Trip Duration Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#131d31;--edge:#28344b;--muted:#a0aec3;--txt:#f1f5fc;--gold:#f6c84f;--green:#40d5ae;--blue:#80a5f9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 100% 0,#21304d 0,transparent 45%),var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--txt)}
+a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1330px;margin:auto;padding:0 32px}header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge);gap:14px}.brand{display:flex;align-items:center;gap:13px}.mark{width:44px;height:44px;border-radius:12px;background:var(--gold);color:#15181f;display:grid;place-items:center;font-size:23px;font-weight:900}.brand strong{font-size:20px;letter-spacing:-.6px}.small{color:var(--muted);font-size:13px}.link{border:1px solid var(--edge);padding:9px 15px;border-radius:7px;text-decoration:none;white-space:nowrap}.hero{padding:35px 0 22px;display:flex;justify-content:space-between;align-items:end;gap:20px}h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-1.8px;margin:0 0 8px}h2{font-size:19px;margin:0;letter-spacing:-.45px}p{margin:0}.live{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #40d5ae}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat,.panel{border:1px solid var(--edge);background:linear-gradient(150deg,#18243a,var(--panel));border-radius:14px}.stat{padding:21px 20px}.stat strong{display:block;font-size:clamp(22px,2.5vw,31px);line-height:1.3;letter-spacing:-.8px;margin:9px 0 3px}.stat small{color:var(--muted)}.gold{color:var(--gold)}.green{color:var(--green)}.layout{display:grid;grid-template-columns:1.02fr 1.25fr;gap:20px;align-items:start}.panel{padding:24px}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:10px}.badge{font-size:11px;border:1px solid #64748b;border-radius:5px;padding:3px 8px;color:#ced9e8;white-space:nowrap}.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}label{display:block;font-size:13px;font-weight:600;color:#dce4f2;margin-bottom:7px}input,select{width:100%;min-height:47px;padding:10px 12px;border:1px solid #344158;border-radius:8px;background:#0c1527;color:var(--txt);outline:none}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #f6c84f22}.fieldhelp{font-size:12px;color:var(--muted);margin-top:5px}.actions{display:flex;gap:12px;margin-top:23px}.primary{border:none;background:var(--gold);color:#172033;font-weight:800;padding:14px 21px;border-radius:9px;flex:1}.primary:hover{background:#ffdb78}.secondary{border:1px solid #46546c;color:var(--txt);background:transparent;border-radius:9px;padding:10px 17px}.note{margin-top:18px;font-size:12px;color:#adbbcf;padding:12px;background:#0c1527;border-left:3px solid var(--gold);border-radius:5px}.result{display:grid;grid-template-columns:1fr 1fr;gap:13px}.model{min-width:0;background:#0c1527;border:1px solid #344158;border-radius:11px;padding:18px}.model.best{border-color:#338b7d;background:linear-gradient(140deg,#112e32,#10202e)}.model h3{font-size:13px;font-weight:600;margin:0;color:#b9c8db}.num{font-size:clamp(27px,3.6vw,41px);font-weight:750;letter-spacing:-1px;line-height:1.2;margin:13px 0 6px}.num span{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}.model small{color:var(--muted)}.delta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0 24px;background:#0c1527;border-radius:9px;padding:13px 15px;font-size:13px}.delta strong{color:var(--gold)}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.legend{display:flex;gap:12px;color:var(--muted);font-size:11px}.legend span:before{content:'';display:inline-block;height:8px;width:8px;border-radius:2px;margin-right:4px;background:var(--blue)}.legend span+span:before{background:var(--green)}.chartrow{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:12px;margin:14px 0}.bars{display:grid;gap:5px}.barline{display:flex;align-items:center;gap:8px;color:#d5deec;font-size:12px;font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:4px;background:var(--blue);transition:width .25s}.bar.multi{background:var(--green)}.bar-track{flex:1;min-width:0;overflow:hidden;background:#25324a;border-radius:4px}.bar-val{width:48px;text-align:right}.method{margin:22px 0;display:grid;grid-template-columns:1.5fr 1fr;gap:20px}.method h2{margin-bottom:8px}.method p{color:var(--muted);font-size:13px;line-height:1.65}.pill{display:inline-block;margin:6px 7px 0 0;font-size:12px;background:#23334e;color:#dce7fb;padding:6px 10px;border-radius:5px}.status{height:auto;color:var(--gold);font-size:13px;margin-top:12px}.foot{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--edge);padding:21px 0 25px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.shell{padding:0 18px}.layout,.method{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:start;flex-direction:column}.panel{padding:19px}}@media(max-width:430px){.brand strong{font-size:16px}.brand .small{font-size:11px}.link{font-size:12px;padding:8px}.fields{gap:12px}.stat{padding:14px}.result{gap:8px}.model{padding:12px}.foot{flex-direction:column}.chartrow{grid-template-columns:55px 1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="mark" aria-hidden="true">NY</div><div><strong>NYC Taxi Analytics</strong><div class="small">Big Data · Regression lab</div></div></div><a class="link" href="https://github.com/shakarneh27/nyc-taxi-duration-prediction" target="_blank" rel="noopener">GitHub ↗</a></header>
+<section class="hero"><div><h1>Trip duration prediction</h1><p class="small">Compare distance-only and contextual regression on NYC Yellow Taxi trips.</p></div><div class="live"><span class="dot"></span> Model loaded · browser inference</div></section>
+<section class="stats">
+<div class="stat"><span class="small">Raw taxi trips</span><strong id="raw">—</strong><small>January 2025</small></div>
+<div class="stat"><span class="small">Training records</span><strong id="train">—</strong><small>Jan 1–24</small></div>
+<div class="stat"><span class="small">Held-out test trips</span><strong id="test">—</strong><small>Jan 25–31</small></div>
+<div class="stat"><span class="small">Test MAE reduction</span><strong class="green" id="reduction">—</strong><small>Multiple vs simple</small></div>
+</section>
+<main class="layout">
+<section class="panel"><div class="panel-title"><h2>Trip details</h2><span class="badge">6 inputs</span></div>
+<form id="tripForm"><div class="fields">
+<div><label for="distance">Trip distance (miles)</label><input id="distance" type="number" min=".1" max="100" step=".1" value="5.2" required><p class="fieldhelp">0.1–100 miles</p></div>
+<div><label for="passengers">Passengers</label><select id="passengers"></select><p class="fieldhelp">1–6 passengers</p></div>
+<div><label for="pickup">Pickup zone ID</label><select id="pickup" required></select></div>
+<div><label for="dropoff">Drop-off zone ID</label><select id="dropoff" required></select></div>
+<div><label for="hour">Pickup hour</label><select id="hour"></select></div>
+<div><label for="day">Day of week</label><select id="day"></select></div>
+</div><div class="actions"><button class="primary" type="submit">Predict duration</button><button class="secondary" type="button" id="reset">Reset</button></div>
+<div class="status" id="status" aria-live="polite"></div></form>
+<div class="note">Enter the actual trip distance for retrospective modeling. A route-distance estimate may be used for a demonstration, but pre-trip accuracy has not been validated.</div>
+</section>
+<section class="panel"><div class="panel-title"><h2>Model predictions</h2><span class="badge" id="runLabel">Live result</span></div>
+<div class="result" aria-live="polite">
+<div class="model"><h3>Simple linear regression</h3><div class="num" id="simple">—</div><small>Distance only</small></div>
+<div class="model best"><h3>Multiple linear regression</h3><div class="num green" id="multiple">—</div><small>Distance + trip context</small></div>
+</div>
+<div class="delta"><span>Difference between predictions</span><strong id="difference">—</strong></div>
+<div class="chart-head"><h2>Validation performance</h2><div class="legend"><span>Simple</span><span>Multiple</span></div></div>
+<div id="charts"></div>
+<p class="small">Metrics are calculated on the same 662,221 held-out trips using the independent local OLS fit.</p>
+</section>
+</main>
+<section class="method"><div class="panel"><h2>How the model works</h2><p>Data cleaning follows the course notebook. The simple model uses trip distance; the multiple model adds passenger count, pickup and drop-off zone, pickup hour and weekday as categorical features. Both models train on January 1–24 and evaluate on January 25–31.</p><div><span class="pill">Linear regression</span><span class="pill">Chronological split</span><span class="pill">One-hot encoding</span></div></div><div class="panel"><h2>Model provenance</h2><p>Predictions use a separate local OLS fit on the original dataset (pandas/SciPy), matching the PySpark notebook's features and filters. The original research results remain in <a href="https://github.com/shakarneh27/nyc-taxi-duration-prediction/blob/main/Course_metrics.csv" target="_blank" rel="noopener">Course_metrics.csv</a>. This demo does not claim a production ETA or live traffic data.</p></div></section>
+<footer class="foot"><span>Palestine Ahliya University · Big Data course project</span><span>NYC TLC Yellow Taxi · January 2025 · <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page" target="_blank" rel="noopener">Dataset source</a></span></footer>
+</div>
+<script id="model-data" type="application/json">__MODEL_JSON__</script>
+<script>
+"use strict";
+const model=JSON.parse(document.getElementById("model-data").textContent);
+const $=id=>document.getElementById(id), format=n=>n.toLocaleString("en-US");
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const hourLabel=h=>String(h).padStart(2,"0")+":00 – "+String(h).padStart(2,"0")+":59";
+function fill(id,values,label,preferred){const el=$(id);for(const v of values){const opt=document.createElement("option");opt.value=v;opt.textContent=label(v);el.append(opt)}if(values.includes(preferred))el.value=preferred;}
+fill("passengers",[1,2,3,4,5,6],String,2);
+fill("pickup",model.levels.PULocationID,v=>"Zone "+v,161);
+fill("dropoff",model.levels.DOLocationID,v=>"Zone "+v,236);
+fill("hour",model.levels.pickup_hour,hourLabel,14);
+fill("day",model.levels.day_of_week,v=>dayNames[v-1],7);
+for(const k of ["raw","train","test"])$(k).textContent=format(model.counts[k]);
+const a=model.validation.simple,b=model.validation.multiple;
+$("reduction").textContent=(100*(1-b.MAE/a.MAE)).toFixed(2)+"%";
+for(const [metric,label,scale,dec] of [["MAE","MAE (min)",8,2],["RMSE","RMSE (min)",8,2],["R2","R²",1,3],["Within5","Within 5m",100,1]]) {
+  const row=document.createElement("div");row.className="chartrow";
+  const name=document.createElement("span");name.className="small";name.textContent=label;row.append(name);
+  const bars=document.createElement("div");bars.className="bars";
+  for(const [n,isMulti] of [[a[metric],false],[b[metric],true]]){const line=document.createElement("div");line.className="barline";const track=document.createElement("div");track.className="bar-track";const bar=document.createElement("div");bar.className="bar"+(isMulti?" multi":"");bar.style.width=Math.min(100,n/scale*100)+"%";track.append(bar);line.append(track);const value=document.createElement("span");value.className="bar-val";value.textContent=n.toFixed(dec)+(metric==="Within5"?"%":"");line.append(value);bars.append(line)}row.append(bars);$("charts").append(row);
+}
+function predict(){const d=Number($("distance").value),p=Number($("passengers").value);if(!Number.isFinite(d)||d<.1||d>100||!Number.isInteger(p)||p<1||p>6){$("status").textContent="Enter a valid distance and passenger count.";return;}const values={PULocationID:$("pickup").value,DOLocationID:$("dropoff").value,pickup_hour:$("hour").value,day_of_week:$("day").value};const s=model.simple.intercept+model.simple.distance*d;let m=model.multiple.intercept+model.multiple.distance*d+model.multiple.passengers*p;for(const [k,v] of Object.entries(values)){const effect=model.multiple.categories[k][v];if(!Number.isFinite(effect)){$("status").textContent="Select a zone and time supported by the trained model.";return;}m+=effect;}for(const [id,v] of [["simple",s],["multiple",m]]){$(id).replaceChildren(document.createTextNode(v.toFixed(2)+" "));const unit=document.createElement("span");unit.textContent="min";$(id).append(unit)}const diff=m-s;$("difference").textContent=Math.abs(diff).toFixed(2)+" min "+(diff>0?"higher":diff<0?"lower":"");$("status").textContent=(s<=0||m<=0||s>180||m>180)?"A prediction is outside the filtered 1–180 min range. Linear regression is not constrained.":"Prediction calculated using the trained coefficients.";$("runLabel").textContent="Calculated";}
+$("tripForm").addEventListener("submit",e=>{e.preventDefault();predict()});
+$("reset").addEventListener("click",()=>{$("distance").value="5.2";$("passengers").value="2";for(const [id,preferred] of [["pickup","161"],["dropoff","236"],["hour","14"],["day","7"]]){const el=$(id);if(Array.from(el.options).some(o=>o.value===preferred))el.value=preferred;else el.selectedIndex=0;}predict()});
+predict();
+</script>
+</body>
+</html>
